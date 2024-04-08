@@ -8,6 +8,9 @@ This code is subject to the GNU GPL License as described in the LICENSE file
 Simple docker files with puppet embedded to be user as a provision tool in the image creation process.
 
 ## Versions.
+
+* 9.8.5 - Update - Puppet 8.5 changed base image to rocky linux 9.3
+* 9.8.1 - Update - Puppet 8 changed base image to rocky linux 9
 * 8.8.2 - Update - Small upgrades
 * 8.8.1 - Update - Puppet 7 changed base image to rocky linux 8
 * 1.5.1 - Update - Puppet 6.1 changed base image to centos 7 official

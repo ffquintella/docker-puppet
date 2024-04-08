@@ -1,8 +1,8 @@
-FROM rockylinux:9.2
+FROM rockylinux:9.3
 
 LABEL MAINTAINER Felipe Quintella <docker-puppet@felipe.quintella.email>
 
-LABEL version="r9p8.1"
+LABEL version="r9p8.5"
 LABEL description="This is the base image used to build other images with puppet."
 
 
