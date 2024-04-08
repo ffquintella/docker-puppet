@@ -1,4 +1,6 @@
-FROM rockylinux:9.3
+FROM rockylinux:9.3 as development
+
+FROM --platform=linux/amd64 rockylinux:9.3 as production
 
 LABEL MAINTAINER Felipe Quintella <docker-puppet@felipe.quintella.email>
 
