@@ -9,6 +9,7 @@ Simple docker files with puppet embedded to be user as a provision tool in the i
 
 ## Versions.
 
+* 9.8.24 - Update - OpenVox 8.24 (Puppet fork by Vox Pupuli) using rocky linux 9
 * 9.8.5 - Update - Puppet 8.5 changed base image to rocky linux 9.3
 * 9.8.1 - Update - Puppet 8 changed base image to rocky linux 9
 * 8.8.2 - Update - Small upgrades
