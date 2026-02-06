@@ -3,12 +3,13 @@
 
 # Variables
 IMAGE_NAME ?= docker-puppet
-REGISTRY ?=
+DOCKER_REGISTRY ?= docker.io
+DOCKER_USER ?= ffquintella
 TAG ?= 9.8.24
 PLATFORM = linux/amd64
 
 # Full image name
-FULL_IMAGE_NAME = $(if $(REGISTRY),$(REGISTRY)/)$(IMAGE_NAME)
+FULL_IMAGE_NAME = $(DOCKER_REGISTRY)/$(DOCKER_USER)/$(IMAGE_NAME)
 
 .PHONY: help build build-dev build-prod push push-dev push-prod all clean
 
@@ -41,21 +42,13 @@ build-prod: ## Build production image
 build-all: build-dev build-prod ## Build both development and production images
 
 push-dev: ## Push development image to registry
-	@if [ -z "$(REGISTRY)" ]; then \
-		echo "Error: REGISTRY variable is not set. Use: make push-dev REGISTRY=your-registry"; \
-		exit 1; \
-	fi
-	@echo "Pushing development image to $(REGISTRY)..."
+	@echo "Pushing development image to $(DOCKER_REGISTRY)/$(DOCKER_USER)..."
 	docker push $(FULL_IMAGE_NAME):$(TAG)-dev
 	docker push $(FULL_IMAGE_NAME):dev
 	@echo "Development image pushed successfully!"
 
 push-prod: ## Push production image to registry
-	@if [ -z "$(REGISTRY)" ]; then \
-		echo "Error: REGISTRY variable is not set. Use: make push-prod REGISTRY=your-registry"; \
-		exit 1; \
-	fi
-	@echo "Pushing production image to $(REGISTRY)..."
+	@echo "Pushing production image to $(DOCKER_REGISTRY)/$(DOCKER_USER)..."
 	docker push $(FULL_IMAGE_NAME):$(TAG)
 	docker push $(FULL_IMAGE_NAME):latest
 	@echo "Production image pushed successfully!"
