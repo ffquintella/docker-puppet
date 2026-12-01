@@ -5,7 +5,7 @@
 IMAGE_NAME ?= docker-puppet
 DOCKER_REGISTRY ?= docker.io
 DOCKER_USER ?= ffquintella
-TAG ?= 9.8.24
+TAG ?= 10.9.5
 PLATFORM = linux/amd64
 
 # Full image name

@@ -5,10 +5,11 @@ This code is subject to the GNU GPL License as described in the LICENSE file
 
 ## Introduction
 
-Simple docker files with puppet embedded to be user as a provision tool in the image creation process.
+Simple docker files with OpenVox (Puppet fork) embedded to be user as a provision tool in the image creation process.
 
 ## Versions.
 
+* 10.9.5 - Update - OpenVox 9.5 (Puppet fork by Vox Pupuli) using rocky linux 10
 * 9.8.24 - Update - OpenVox 8.24 (Puppet fork by Vox Pupuli) using rocky linux 9
 * 9.8.5 - Update - Puppet 8.5 changed base image to rocky linux 9.3
 * 9.8.1 - Update - Puppet 8 changed base image to rocky linux 9
@@ -25,6 +26,24 @@ Simple docker files with puppet embedded to be user as a provision tool in the i
 
 ## Tags
 
+Docker image tags (`ffquintella/docker-puppet`):
+
+- latest - most recent production image (currently 10.9.5)
+- 10.9.5 - Rocky Linux 10 + OpenVox 9.5 (`<rocky major>.<openvox major>.<openvox minor>`)
+- dev / 10.9.5-dev - development image
+
+Image variants:
+
 - systemd - systemd enabled version
+
+## Building
+
+```
+make build      # build the production image
+make test       # runs `puppet --version` in the image
+make push       # push to docker.io/ffquintella/docker-puppet
+```
+
+The `puppet` command is kept in the PATH for compatibility; it is provided by the OpenVox agent.
 
 Please report any bugs
