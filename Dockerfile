@@ -1,6 +1,8 @@
-FROM rockylinux/rockylinux:10 AS development
+ARG BUILDPLATFORM_ARCH=linux/amd64
 
-FROM --platform=linux/amd64 rockylinux/rockylinux:10 AS production
+FROM --platform=${BUILDPLATFORM_ARCH} rockylinux/rockylinux:10 AS development
+
+FROM --platform=${BUILDPLATFORM_ARCH} rockylinux/rockylinux:10 AS production
 
 LABEL MAINTAINER="Felipe Quintella <docker-puppet@felipe.quintella.email>"
 

@@ -24,6 +24,7 @@ build: build-prod ## Build production image (default)
 build-dev: ## Build development image
 	@echo "Building development image for $(PLATFORM)..."
 	docker build --platform=$(PLATFORM) \
+		--build-arg BUILDPLATFORM_ARCH=$(PLATFORM) \
 		--target development \
 		-t $(FULL_IMAGE_NAME):$(TAG)-dev \
 		-t $(FULL_IMAGE_NAME):dev \
@@ -33,6 +34,7 @@ build-dev: ## Build development image
 build-prod: ## Build production image
 	@echo "Building production image for $(PLATFORM)..."
 	docker build --platform=$(PLATFORM) \
+		--build-arg BUILDPLATFORM_ARCH=$(PLATFORM) \
 		--target production \
 		-t $(FULL_IMAGE_NAME):$(TAG) \
 		-t $(FULL_IMAGE_NAME):latest \

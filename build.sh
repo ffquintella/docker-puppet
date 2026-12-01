@@ -1,1 +1,1 @@
-docker build -t ffquintella/docker-puppet:latest --target production .
+docker build --platform=linux/amd64 -t ffquintella/docker-puppet:latest --target production .
